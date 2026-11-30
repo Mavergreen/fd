@@ -23,7 +23,7 @@ if has 'rosetta'; then fail "release.yml must not use Rosetta: the shipped x86_6
 if grep -q '^- rosetta:' "$ROOT/INGREDIENTS.md"; then fail "nothing uses Rosetta any more, so INGREDIENTS.md declares no Rosetta use"; fi
 vm="$(printf '%s\n' "$code" | awk '/^  vm-test:/{f=1;print;next} /^  [a-z][a-z-]*:$/{f=0} f')"
 printf '%s\n' "$vm" | grep -q 'uses: Mavergreen/mavericks-vm@v1' || fail "a vm-test job must boot Mac OS X 10.9 with Mavergreen/mavericks-vm"
-printf '%s\n' "$vm" | grep -q 'needs: \[ver, build\]' || fail "vm-test must test the pkg the build job made"
+printf '%s\n' "$vm" | grep -q 'needs: \[version-check, build\]' || fail "vm-test must test the pkg the build job made"
 printf '%s\n' "$vm" | grep -q 'build/check-release-on-10.9.sh' || fail "vm-test must install and use the pkg on 10.9 with build/check-release-on-10.9.sh"
 printf '%s\n' "$vm" | grep -q 'packages: write' || fail "vm-test needs packages: write for mavericks-vm's shared guest cache"
 printf '%s\n' "$code" | awk '/^  publish:/{f=1;next} /^  [a-z][a-z-]*:$/{f=0} f&&/needs:/' | grep -q 'vm-test' \

@@ -9,7 +9,7 @@ REPO_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 COPYFILE_DISABLE=1; export COPYFILE_DISABLE
 [ -x "$STAGE/bin/fd" ] || { echo "package-pkg: no $STAGE/bin/fd -- run build/build.sh first" >&2; exit 1; }
 sh "$REPO_ROOT/build/compat-gate.sh" "$STAGE/bin/fd" >&2
-VER="$(sh "$SHIPYARD_SCRIPTS/resolve-version.sh" "$(sh "$SHIPYARD_SCRIPTS/release-mode.sh")")"
+if [ -s "$REPO_ROOT/VERSION" ]; then VER="$(tr -d "[:space:]" < "$REPO_ROOT/VERSION")"; else VER="$(sh "$SHIPYARD_SCRIPTS/release-version.sh" --root "$REPO_ROOT" --product fd --mode "$(sh "$SHIPYARD_SCRIPTS/release-mode.sh")")"; fi
 
 pr="$WORK/pkgroot"; scr="$WORK/pkg-scripts"; comp="$WORK/$SHORT-component.pkg"
 rm -rf "$pr" "$scr" "$comp"

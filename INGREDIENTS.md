@@ -48,6 +48,10 @@ through shipyard's `cargo-env.sh`, so the x86_64 `fd` cannot run there. On 10.9 
 installs the built `.pkg`, and uses `fd` from a login shell (`build/check-release-on-10.9.sh`, the same
 check a maintainer runs on real hardware after a release). Publishing waits for it.
 
+## Versioning
+
+- port
+
 ## Declared state
 
 - upstream: UPSTREAM_VERSION
