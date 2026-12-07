@@ -56,3 +56,7 @@ check a maintainer runs on real hardware after a release). Publishing waits for 
 
 - upstream: UPSTREAM_VERSION
 - rust: components/rust/version
+
+## Trust
+
+- trust: none: local search; no TLS
